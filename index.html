@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استبيان ذوي الإعاقة – تونس</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+  :root {
+    --primary: #1a4f7a;
+    --secondary: #2e7fb8;
+    --accent: #e8a020;
+    --green: #2d7a4f;
+    --green-bg: #eaf5ef;
+    --orange-bg: #fff4e0;
+    --purple: #6b3fa0;
+    --purple-bg: #f3edfb;
+    --red: #c0392b;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --border: #d0dde8;
+    --text: #1a2533;
+    --muted: #6b7a8d;
+    --conditional-bg: #fffbe6;
+    --conditional-border: #f0c040;
+    --radius: 12px;
+    --shadow: 0 2px 16px rgba(30,60,100,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px 0;
+  }
+
+  /* ── Header ── */
+  .survey-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff;
+    padding: 40px 24px 32px;
+    text-align: center;
+  }
+  .survey-header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .survey-header h1 {
+    font-size: clamp(20px, 4vw, 30px);
+    font-weight: 900;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+  .survey-header p {
+    font-size: 14px;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    background: var(--primary);
+    padding: 0 24px 20px;
+    text-align: center;
+  }
+  .progress-bar-outer {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    height: 8px;
+    max-width: 600px;
+    margin: 0 auto 8px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    background: var(--accent);
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+  }
+
+  /* ── Main ── */
+  .survey-main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 16px;
+  }
+
+  /* ── Section header ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: var(--radius) var(--radius) 0 0;
+    padding: 16px 22px;
+    margin-top: 32px;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-num {
+    background: var(--accent);
+    color: #fff;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 17px; font-weight: 700; }
+  .section-header .section-sub { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+
+  /* ── Question card ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 22px 24px;
+    transition: all 0.35s ease;
+  }
+  .q-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+  .q-card.hidden { display: none; }
+
+  .q-card.conditional {
+    background: var(--conditional-bg);
+    border-right: 4px solid var(--conditional-border);
+  }
+  .q-card.conditional-femme {
+    background: var(--purple-bg);
+    border-right: 4px solid var(--purple);
+  }
+
+  /* ── Question label ── */
+  .q-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .q-num {
+    background: var(--secondary);
+    color: #fff;
+    min-width: 30px; height: 30px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-card.conditional .q-num { background: var(--accent); }
+  .q-card.conditional-femme .q-num { background: var(--purple); }
+
+  .q-text { flex: 1; }
+  .q-text strong { font-size: 15px; font-weight: 700; line-height: 1.5; display: block; }
+  .q-text .q-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-top: 5px;
+    font-weight: 600;
+  }
+  .badge-qcu  { background: #dbeafe; color: #1e40af; }
+  .badge-qcm  { background: #dcfce7; color: #166534; }
+  .badge-ouinon { background: #fef9c3; color: #854d0e; }
+  .badge-matrice { background: #f3e8ff; color: #6b21a8; }
+  .badge-texte  { background: #f1f5f9; color: #475569; }
+  .badge-cond   { background: #fff3cd; color: #856404; }
+  .badge-femme  { background: var(--purple-bg); color: var(--purple); }
+
+  .q-help {
+    background: #e8f4fd;
+    border-right: 3px solid var(--secondary);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #1a3a5c;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+
+  .q-condition-note {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .q-condition-note.femme { color: var(--purple); }
+
+  /* ── Input styles ── */
+  .options-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .option-item label {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .option-item label:hover { border-color: var(--secondary); background: #f0f7ff; }
+  .option-item input[type=radio]:checked + span,
+  .option-item input[type=checkbox]:checked + span { color: var(--primary); font-weight: 600; }
+  .option-item input[type=radio]:checked ~ label,
+  .option-item:has(input:checked) label {
+    border-color: var(--secondary);
+    background: #eaf4fd;
+  }
+  .option-item input { accent-color: var(--secondary); width: 18px; height: 18px; flex-shrink: 0; }
+
+  select {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Cairo', sans-serif; font-size: 14px;
+    background: #fff; color: var(--text);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%232e7fb8' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  select:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(46,127,184,0.15); }
+
+  textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'Cairo', sans-serif; font-size: 14px;
+    color: var(--text); resize: vertical; min-height: 100px;
+    transition: border-color 0.2s;
+  }
+  textarea:focus { outline: none; border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(46,127,184,0.15); }
+
+  /* ── Matrice ── */
+  .matrice-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .matrice-table th {
+    background: var(--primary); color: #fff;
+    padding: 8px 6px; text-align: center; font-weight: 600;
+  }
+  .matrice-table td {
+    padding: 10px 8px; border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .matrice-table tr:nth-child(even) td { background: #f8fafc; }
+  .matrice-table td:first-child { font-size: 13px; text-align: right; padding-right: 12px; }
+  .matrice-table td:not(:first-child) { text-align: center; }
+  .matrice-table input[type=radio] { width: 17px; height: 17px; accent-color: var(--secondary); cursor: pointer; }
+  .matrice-scale-labels { display: flex; justify-content: space-between; padding: 6px 8px 0 8px; }
+  .matrice-scale-labels span { font-size: 11px; color: var(--muted); }
+
+  /* ── Oui/Non ── */
+  .yn-wrap { display: flex; gap: 12px; }
+  .yn-wrap label {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    gap: 10px; padding: 14px;
+    border: 2px solid var(--border); border-radius: 10px;
+    cursor: pointer; font-size: 15px; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .yn-wrap label:hover { border-color: var(--secondary); background: #f0f7ff; }
+  .yn-wrap input[type=radio] { width: 18px; height: 18px; accent-color: var(--secondary); }
+  .yn-wrap label.yes:has(input:checked) { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+  .yn-wrap label.no:has(input:checked)  { border-color: var(--red); background: #fdecea; color: var(--red); }
+
+  /* ── Submit ── */
+  .submit-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .submit-section h3 { font-size: 18px; color: var(--primary); margin-bottom: 8px; }
+  .submit-section p  { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(30,79,122,0.3);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,79,122,0.4); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ── Success ── */
+  #success-msg {
+    display: none;
+    background: var(--green-bg);
+    border: 2px solid var(--green);
+    border-radius: var(--radius);
+    padding: 40px 24px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  #success-msg .icon { font-size: 56px; margin-bottom: 12px; }
+  #success-msg h2 { color: var(--green); font-size: 22px; margin-bottom: 8px; }
+  #success-msg p  { color: var(--muted); font-size: 14px; }
+
+  /* ── Responsive ── */
+  @media(max-width:600px){
+    .matrice-table { font-size: 11px; }
+    .matrice-table th, .matrice-table td { padding: 6px 3px; }
+    .yn-wrap label { padding: 10px 8px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="survey-header">
+  <div class="badge">بحث أكاديمي · Recherche académique</div>
+  <h1>استبيان موجه لفائدة الأشخاص ذوي الإعاقة<br><span style="font-size:0.65em;font-weight:600;opacity:0.85">Enquête sur les personnes en situation de handicap – Tunisie</span></h1>
+  <p>جميع إجاباتكم سرية وتُستعمل لأغراض البحث والتقييم وتحسين السياسات العمومية فقط.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <div class="progress-label" id="progressLabel">0 / 38 سؤال</div>
+</div>
+
+<div class="survey-main">
+<form id="surveyForm" novalidate>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 1                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">1</div>
+  <div>
+    <h2>أولاً: المعطيات العامة</h2>
+    <div class="section-sub">Section 1 — Données générales</div>
+  </div>
+</div>
+
+<!-- Q1 Genre -->
+<div class="q-card" id="qcard-genre">
+  <div class="q-label">
+    <div class="q-num">1</div>
+    <div class="q-text">
+      <strong>الجنس :</strong>
+      <span class="q-type-badge badge-qcu">اختيار واحد — QCU</span>
+    </div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="genre" value="M" required onchange="applyLogic()"> <span>ذكر (Homme)</span></label></li>
+    <li class="option-item"><label><input type="radio" name="genre" value="F" onchange="applyLogic()"> <span>أنثى (Femme)</span></label></li>
+  </ul>
+</div>
+
+<!-- Q2 Age -->
+<div class="q-card" id="qcard-age">
+  <div class="q-label">
+    <div class="q-num">2</div>
+    <div class="q-text">
+      <strong>الفئة العمرية :</strong>
+      <span class="q-type-badge badge-qcu">اختيار واحد — QCU</span>
+    </div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="age" value="A"> <span>أقل من 18 سنة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="age" value="B"> <span>18 – 30 سنة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="age" value="C"> <span>31 – 45 سنة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="age" value="D"> <span>46 – 60 سنة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="age" value="E"> <span>أكثر من 60 سنة</span></label></li>
+  </ul>
+</div>
+
+<!-- Q3 Wilaya -->
+<div class="q-card" id="qcard-wilaya">
+  <div class="q-label">
+    <div class="q-num">3</div>
+    <div class="q-text">
+      <strong>الولاية / الحكومة :</strong>
+      <span class="q-type-badge badge-qcu">قائمة — QCU</span>
+    </div>
+  </div>
+  <select name="wilaya" id="wilaya" onchange="applyLogic()">
+    <option value="">— اختر الولاية —</option>
+    <option value="GA">تونس</option>
+    <option value="GB">أريانة</option>
+    <option value="GC">بن عروس</option>
+    <option value="GD">منوبة</option>
+    <option value="GE">نابل</option>
+    <option value="GF">زغوان</option>
+    <option value="GG">بنزرت</option>
+    <option value="GH">باجة</option>
+    <option value="GI">جندوبة</option>
+    <option value="GJ">الكاف</option>
+    <option value="GK">سليانة</option>
+    <option value="GL">سوسة</option>
+    <option value="GM">المنستير</option>
+    <option value="GN">المهدية</option>
+    <option value="GO">صفاقس</option>
+    <option value="GP">القيروان</option>
+    <option value="GQ">القصرين</option>
+    <option value="GR">سيدي بوزيد</option>
+    <option value="GS">قابس</option>
+    <option value="GT">مدنين</option>
+    <option value="GU">تطاوين</option>
+    <option value="GV">قفصة</option>
+    <option value="GW">توزر</option>
+    <option value="GX">قبلي</option>
+  </select>
+</div>
+
+<!-- Q4 Delegation — 24 questions conditionnelles, une par gouvernorat -->
+<div id="deleg-container">
+<!-- Toutes les délégations sont générées dynamiquement -->
+</div>
+
+<!-- Q5 Milieu -->
+<div class="q-card" id="qcard-milieu">
+  <div class="q-label">
+    <div class="q-num">5</div>
+    <div class="q-text"><strong>وسط الإقامة :</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="milieu" value="U"> <span>حضري (Urbain)</span></label></li>
+    <li class="option-item"><label><input type="radio" name="milieu" value="R"> <span>ريفي (Rural)</span></label></li>
+  </ul>
+</div>
+
+<!-- Q6 Type handicap -->
+<div class="q-card" id="qcard-handicaptype">
+  <div class="q-label">
+    <div class="q-num">6</div>
+    <div class="q-text"><strong>نوع الإعاقة : (يمكن اختيار أكثر من إجابة)</strong><span class="q-type-badge badge-qcm">اختيار متعدد — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="handicaptype" value="physical"> <span>عضوية (Physique / Moteur)</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="handicaptype" value="visual"> <span>بصرية (Visuelle)</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="handicaptype" value="hearing"> <span>سمعية (Auditive)</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="handicaptype" value="mental"> <span>ذهنية (Mentale / Cognitive)</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="handicaptype" value="multiple"> <span>متعددة (Multiple)</span></label></li>
+  </ul>
+</div>
+
+<!-- Q7 Degré -->
+<div class="q-card" id="qcard-handicapdeg">
+  <div class="q-label">
+    <div class="q-num">7</div>
+    <div class="q-text"><strong>درجة الإعاقة :</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="handicapdeg" value="L"> <span>خفيفة (Légère)</span></label></li>
+    <li class="option-item"><label><input type="radio" name="handicapdeg" value="M"> <span>متوسطة (Modérée)</span></label></li>
+    <li class="option-item"><label><input type="radio" name="handicapdeg" value="D"> <span>عميقة (Profonde)</span></label></li>
+  </ul>
+</div>
+
+<!-- Q8 Aides -->
+<div class="q-card" id="qcard-aides">
+  <div class="q-label">
+    <div class="q-num">8</div>
+    <div class="q-text"><strong>هل تستخدم آلات تعويضية ؟</strong><span class="q-type-badge badge-ouinon">نعم / لا</span></div>
+  </div>
+  <div class="yn-wrap">
+    <label class="yes"><input type="radio" name="aides" value="Y"> <span>✔ نعم</span></label>
+    <label class="no"><input type="radio" name="aides" value="N"> <span>✘ لا</span></label>
+  </div>
+</div>
+
+<!-- Q9 Civil -->
+<div class="q-card" id="qcard-civil">
+  <div class="q-label">
+    <div class="q-num">9</div>
+    <div class="q-text"><strong>الحالة المدنية :</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="civil" value="S"> <span>أعزب / عزباء</span></label></li>
+    <li class="option-item"><label><input type="radio" name="civil" value="M"> <span>متزوج / متزوجة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="civil" value="D"> <span>مطلق / مطلقة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="civil" value="W"> <span>أرمل / أرملة</span></label></li>
+  </ul>
+</div>
+
+<!-- Q10 Scolarité -->
+<div class="q-card" id="qcard-scol">
+  <div class="q-label">
+    <div class="q-num">10</div>
+    <div class="q-text"><strong>المستوى التعليمي :</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="scol" value="A"> <span>لا شيء</span></label></li>
+    <li class="option-item"><label><input type="radio" name="scol" value="B"> <span>ابتدائي</span></label></li>
+    <li class="option-item"><label><input type="radio" name="scol" value="C"> <span>ثانوي</span></label></li>
+    <li class="option-item"><label><input type="radio" name="scol" value="D"> <span>عالي</span></label></li>
+    <li class="option-item"><label><input type="radio" name="scol" value="E"> <span>تربية مختصة</span></label></li>
+  </ul>
+</div>
+
+<!-- Q11 Emploi -->
+<div class="q-card" id="qcard-emploi">
+  <div class="q-label">
+    <div class="q-num">11</div>
+    <div class="q-text"><strong>الحالة المهنية / الاقتصادية :</strong><span class="q-type-badge badge-qcm">اختيار متعدد — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="student_sec"> <span>تلميذ</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="student_uni"> <span>طالب</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="training"> <span>طالب في التكوين المهني</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="public"> <span>موظف في القطاع العام</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="private"> <span>موظف في القطاع الخاص</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="selfempl"> <span>صاحب مشروع خاص</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="dropout"> <span>منقطع عن الدراسة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="seek_train"> <span>باحث عن فرص تكوين</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="seek_job"> <span>باحث عن فرص عمل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="emploi" value="retired"> <span>متقاعد</span></label></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 2                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">2</div>
+  <div>
+    <h2>ثانياً: تقييم الإطار القانوني الحالي</h2>
+    <div class="section-sub">Section 2 — Cadre juridique (Loi n° 2005-83)</div>
+  </div>
+</div>
+
+<!-- Q12 loiconnais -->
+<div class="q-card" id="qcard-loiconnais">
+  <div class="q-label">
+    <div class="q-num">12</div>
+    <div class="q-text"><strong>ما مدى إلمامكم بالقانون التوجيهي عدد 83 لسنة 2005 ؟</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="loiconnais" value="G" onchange="applyLogic()"> <span>جيد</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiconnais" value="M" onchange="applyLogic()"> <span>متوسط</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiconnais" value="W" onchange="applyLogic()"> <span>ضعيف</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiconnais" value="N" onchange="applyLogic()"> <span>لا يوجد</span></label></li>
+  </ul>
+</div>
+
+<!-- Q13 loiclarte — CONDITIONNEL: loiconnais != N -->
+<div class="q-card conditional hidden" id="qcard-loiclarte">
+  <div class="q-condition-note">⚡ تظهر هذه السؤال فقط إذا كانت إجابتك على السؤال 12 ليست «لا يوجد»</div>
+  <div class="q-label">
+    <div class="q-num">13</div>
+    <div class="q-text">
+      <strong>كيف تقيّم وضوح القانون التوجيهي وسهولة فهمه ؟</strong>
+      <span class="q-type-badge badge-cond">مشروط — QCU</span>
+    </div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="loiclarte" value="VC"> <span>واضح جدًا</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiclarte" value="C"> <span>واضح</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiclarte" value="PC"> <span>واضح نسبيًا</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiclarte" value="NC"> <span>غير واضح</span></label></li>
+    <li class="option-item"><label><input type="radio" name="loiclarte" value="NU"> <span>غير مفهوم</span></label></li>
+  </ul>
+</div>
+
+<!-- Q14 loieval — Matrice -->
+<div class="q-card" id="qcard-loieval">
+  <div class="q-label">
+    <div class="q-num">14</div>
+    <div class="q-text"><strong>يرجى تقييم العبارات التالية (من 1 إلى 5) :</strong><span class="q-type-badge badge-matrice">مصفوفة تقييم — Matrice</span></div>
+  </div>
+  <div class="matrice-scale-labels"><span>1 = ضعيف جدًا</span><span>5 = قوي جدًا</span></div>
+  <table class="matrice-table">
+    <thead>
+      <tr><th style="text-align:right;padding-right:12px">العبارة</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    </thead>
+    <tbody id="matrice-body">
+    </tbody>
+  </table>
+</div>
+
+<!-- Q15 loiapplic — CONDITIONNEL: loieval_SQ008 <= 2 -->
+<div class="q-card conditional hidden" id="qcard-loiapplic">
+  <div class="q-condition-note">⚡ تظهر هذه السؤال فقط إذا كانت درجة «التطبيق الفعلي» (السؤال 14 – البند الأخير) ≤ 2</div>
+  <div class="q-label">
+    <div class="q-num">15</div>
+    <div class="q-text">
+      <strong>في صورة ضعف التطبيق: ما هي الأسباب حسب رأيكم ؟</strong>
+      <span class="q-type-badge badge-cond">مشروط — QCM</span>
+    </div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="loiapplic" value="weak_text"> <span>ضعف النص القانوني</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="loiapplic" value="weak_exec"> <span>ضعف التنفيذ من قبل الجهات المختصة</span></label></li>
+  </ul>
+</div>
+
+<!-- Q16 loicomm -->
+<div class="q-card" id="qcard-loicomm">
+  <div class="q-label">
+    <div class="q-num">16</div>
+    <div class="q-text"><strong>هل لديك إضافة حول تقييم الإطار القانوني الحالي ؟</strong><span class="q-type-badge badge-texte">نص حر — Texte</span></div>
+  </div>
+  <textarea name="loicomm" placeholder="يمكنك إضافة ملاحظاتك هنا..."></textarea>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 3                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">3</div>
+  <div>
+    <h2>ثالثاً: التعريفات المعتمدة للإعاقة وتمثيليتها</h2>
+    <div class="section-sub">Section 3 — Définitions de l'handicap</div>
+  </div>
+</div>
+
+<!-- Q17 defconnais -->
+<div class="q-card" id="qcard-defconnais">
+  <div class="q-label">
+    <div class="q-num">17</div>
+    <div class="q-text"><strong>هل سبق لك الاطلاع على تعريفات رسمية أو قانونية للإعاقة ؟</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="defconnais" value="Y" onchange="applyLogic()"> <span>نعم</span></label></li>
+    <li class="option-item"><label><input type="radio" name="defconnais" value="N" onchange="applyLogic()"> <span>لا</span></label></li>
+    <li class="option-item"><label><input type="radio" name="defconnais" value="P" onchange="applyLogic()"> <span>إلى حدّ ما</span></label></li>
+  </ul>
+</div>
+
+<!-- Q18 defsources — CONDITIONNEL: defconnais == Y ou P -->
+<div class="q-card conditional hidden" id="qcard-defsources">
+  <div class="q-condition-note">⚡ تظهر هذه السؤال فقط إذا أجبت بـ «نعم» أو «إلى حد ما» على السؤال 17</div>
+  <div class="q-label">
+    <div class="q-num">18</div>
+    <div class="q-text"><strong>من أي مصادر تعرّفت على هذه التعريفات ؟</strong><span class="q-type-badge badge-cond">مشروط — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="law2005"> <span>القانون التوجيهي لسنة 2005</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="intl"> <span>الاتفاقيات الدولية (اتفاقية حقوق الأشخاص ذوي الإعاقة)</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="regional"> <span>الاتفاقيات الإقليمية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="assoc"> <span>الجمعيات والمنظمات</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="media"> <span>الإعلام</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="public_inst"> <span>المؤسسات العمومية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="defsources" value="social"> <span>شبكات التواصل الاجتماعي</span></label></li>
+  </ul>
+</div>
+
+<!-- Q19 deflegale -->
+<div class="q-card" id="qcard-deflegale">
+  <div class="q-label">
+    <div class="q-num">19</div>
+    <div class="q-text"><strong>هل لديك معرفة بالتعريف القانوني المعتمد حاليًا ؟</strong><span class="q-type-badge badge-ouinon">نعم / لا</span></div>
+  </div>
+  <div class="q-help">📖 <strong>التعريف القانوني (ذكير):</strong> «يقصد بالشخص ذوي الإعاقة كل شخص له نقص دائم في القدرات الجسدية أو الحسية أو الذهنية يقلص من فرص إدماجه في المجتمع.»</div>
+  <div class="yn-wrap">
+    <label class="yes"><input type="radio" name="deflegale" value="Y" onchange="applyLogic()"> <span>✔ نعم</span></label>
+    <label class="no"><input type="radio" name="deflegale" value="N" onchange="applyLogic()"> <span>✘ لا</span></label>
+  </div>
+</div>
+
+<!-- Q20 defrepr — CONDITIONNEL: deflegale == Y -->
+<div class="q-card conditional hidden" id="qcard-defrepr">
+  <div class="q-condition-note">⚡ تظهر هذه السؤال فقط إذا أجبت بـ «نعم» على السؤال 19</div>
+  <div class="q-label">
+    <div class="q-num">20</div>
+    <div class="q-text"><strong>إلى أي مدى ترى أن التعريف القانوني يعكس واقعك اليومي ؟</strong><span class="q-type-badge badge-cond">مشروط — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="defrepr" value="H" onchange="applyLogic()"> <span>يعكسه بدرجة كبيرة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="defrepr" value="M" onchange="applyLogic()"> <span>يعكسه بدرجة متوسطة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="defrepr" value="L" onchange="applyLogic()"> <span>يعكسه بدرجة ضعيفة</span></label></li>
+    <li class="option-item"><label><input type="radio" name="defrepr" value="N" onchange="applyLogic()"> <span>لا يعكسه إطلاقًا</span></label></li>
+  </ul>
+</div>
+
+<!-- Q21 deflacunes — CONDITIONNEL: defrepr == M ou L ou N -->
+<div class="q-card conditional hidden" id="qcard-deflacunes">
+  <div class="q-condition-note">⚡ تظهر هذه السؤال فقط إذا كانت التمثيلية متوسطة أو ضعيفة أو منعدمة</div>
+  <div class="q-label">
+    <div class="q-num">21</div>
+    <div class="q-text"><strong>برأيك، ما أهم النقائص في التعريف المعتمد ؟</strong><span class="q-type-badge badge-cond">مشروط — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="deflacunes" value="medical"> <span>يركّز على المقاربة الطبية فقط</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="deflacunes" value="env"> <span>لا يأخذ بعين الاعتبار العوائق البيئية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="deflacunes" value="social"> <span>لا يراعي الحواجز الاجتماعية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="deflacunes" value="diversity"> <span>لا يعكس التنوع في الإعاقات</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="deflacunes" value="excl_cases"> <span>يُقصي بعض الحالات</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="deflacunes" value="excl_domains"> <span>يُقصي بعض المجالات</span></label></li>
+  </ul>
+</div>
+
+<!-- Q22-24 Comparaison définitions -->
+<div class="q-card" id="qcard-defcomp1">
+  <div class="q-label"><div class="q-num">22</div>
+    <div class="q-text"><strong>مدى تمثيلية التعريف الطبي الفردي لوضعيتك :</strong><br><em style="font-size:13px;color:#555">«الإعاقة هي قصور وظيفي (عضوي أو ذهني أو حسي) لدى الفرد»</em><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list" style="flex-direction:row;flex-wrap:wrap;gap:8px">
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp1" value="H"> <span>عالية</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp1" value="M"> <span>متوسطة</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp1" value="L"> <span>ضعيفة</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp1" value="N"> <span>منعدمة</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card" id="qcard-defcomp2">
+  <div class="q-label"><div class="q-num">23</div>
+    <div class="q-text"><strong>مدى تمثيلية التعريف البيئي والمجتمعي :</strong><br><em style="font-size:13px;color:#555">«الإعاقة ناتجة عن التفاعل بين الشخص والحواجز البيئية والمجتمعية»</em><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list" style="flex-direction:row;flex-wrap:wrap;gap:8px">
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp2" value="H"> <span>عالية</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp2" value="M"> <span>متوسطة</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp2" value="L"> <span>ضعيفة</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp2" value="N"> <span>منعدمة</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card" id="qcard-defcomp3">
+  <div class="q-label"><div class="q-num">24</div>
+    <div class="q-text"><strong>مدى تمثيلية تعريف اتفاقية الأمم المتحدة :</strong><br><em style="font-size:13px;color:#555">«ذوو الإعاقة هم الأشخاص الذين تمنعهم عاهاتهم من المشاركة الكاملة في المجتمع»</em><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list" style="flex-direction:row;flex-wrap:wrap;gap:8px">
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp3" value="H"> <span>عالية</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp3" value="M"> <span>متوسطة</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp3" value="L"> <span>ضعيفة</span></label></li>
+    <li class="option-item" style="flex:1 1 120px"><label><input type="radio" name="defcomp3" value="N"> <span>منعدمة</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card" id="qcard-defcomm">
+  <div class="q-label"><div class="q-num">25</div>
+    <div class="q-text"><strong>هل لديك إضافة حول التعريفات المعتمدة للإعاقة وتمثيليتها ؟</strong><span class="q-type-badge badge-texte">نص حر</span></div>
+  </div>
+  <textarea name="defcomm" placeholder="ملاحظاتك هنا..."></textarea>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 4                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">4</div>
+  <div>
+    <h2>رابعاً: النقائص والإشكاليات</h2>
+    <div class="section-sub">Section 4 — Obstacles & problématiques</div>
+  </div>
+</div>
+
+<div class="q-card" id="qcard-obstacles">
+  <div class="q-label"><div class="q-num">26</div>
+    <div class="q-text"><strong>ما هي أبرز الحواجز التي تواجهك ؟</strong><span class="q-type-badge badge-qcm">اختيار متعدد — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="obstacles" value="no_accomm"> <span>غياب الترتيبات التيسيرية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="obstacles" value="service_access"> <span>حواجز في النفاذ إلى الخدمات (تعليم – صحة – ثقافة...)</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="obstacles" value="stigma"> <span>نظرة مجتمعية سلبية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="obstacles" value="admin"> <span>حواجز إدارية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="obstacles" value="info"> <span>صعوبة الوصول إلى المعلومة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="obstacles" value="comm"> <span>صعوبة في التواصل</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card" id="qcard-domaines">
+  <div class="q-label"><div class="q-num">27</div>
+    <div class="q-text"><strong>في أي المجالات ترى وجود نقائص ؟</strong><span class="q-type-badge badge-qcm">اختيار متعدد — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="env"> <span>تهيئة المحيط</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="edu"> <span>التعليم والتكوين</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="health"> <span>الصحة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="work"> <span>الشغل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="transport"> <span>النقل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="public_space"> <span>النفاذ إلى الفضاءات العمومية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="social_prot"> <span>الحماية الاجتماعية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="participation"> <span>المشاركة في الحياة العامة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="culture"> <span>الثقافة والرياضة والترفيه</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="media"> <span>الاتصال والإعلام</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="domaines" value="tech"> <span>التكنولوجيا</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card" id="qcard-causes">
+  <div class="q-label"><div class="q-num">28</div>
+    <div class="q-text"><strong>إلى أي من الأسباب يمكن إرجاع هذه الحواجز والإشكاليات ؟</strong><span class="q-type-badge badge-qcm">اختيار متعدد — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="causes" value="weak_law"> <span>ضعف التشريعات</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="causes" value="no_monitor"> <span>نقص آليات المتابعة والرقابة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="causes" value="no_fund"> <span>نقص التمويل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="causes" value="no_coord"> <span>محدودية التنسيق بين المؤسسات</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="causes" value="no_train"> <span>ضعف التكوين والتحسيس</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="causes" value="no_inclusion"> <span>عدم إشراك الأشخاص ذوي الإعاقة في القرار</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="causes" value="no_knowledge"> <span>ضعف المعرفة بواقع الإعاقة</span></label></li>
+  </ul>
+</div>
+
+<!-- SECTION FEMMES (Q29-Q33) — CONDITIONNEL: genre == F -->
+<div class="q-card conditional-femme hidden" id="qcard-loifemme">
+  <div class="q-condition-note femme">♀ هذا القسم مخصص للنساء فقط / Section réservée aux femmes</div>
+  <div class="q-label"><div class="q-num">29</div>
+    <div class="q-text"><strong>هل تعتقدين أن هذا القانون يأخذ بعين الاعتبار خصوصيات النساء ذوات الإعاقة ؟</strong><span class="q-type-badge badge-femme">مشروط نساء</span></div>
+  </div>
+  <div class="yn-wrap">
+    <label class="yes"><input type="radio" name="loifemme" value="Y"> <span>✔ نعم</span></label>
+    <label class="no"><input type="radio" name="loifemme" value="N"> <span>✘ لا</span></label>
+  </div>
+</div>
+
+<div class="q-card conditional-femme hidden" id="qcard-discrim">
+  <div class="q-condition-note femme">♀ مشروط: يظهر للنساء فقط</div>
+  <div class="q-label"><div class="q-num">30</div>
+    <div class="q-text"><strong>هل شعرتِ أنك تتعرضين لأي شكل من التمييز بسبب كونك امرأة ذات إعاقة في نفس الوقت ؟</strong><span class="q-type-badge badge-femme">مشروط نساء</span></div>
+  </div>
+  <div class="yn-wrap">
+    <label class="yes"><input type="radio" name="discrim" value="Y" onchange="applyLogic()"> <span>✔ نعم</span></label>
+    <label class="no"><input type="radio" name="discrim" value="N" onchange="applyLogic()"> <span>✘ لا</span></label>
+  </div>
+</div>
+
+<!-- Q31 — DOUBLE CONDITION: genre==F ET discrim==Y -->
+<div class="q-card conditional-femme hidden" id="qcard-discrimdom">
+  <div class="q-condition-note femme">♀⚡ شرط مزدوج: امرأة + تعرّضت للتمييز</div>
+  <div class="q-label"><div class="q-num">31</div>
+    <div class="q-text"><strong>في أي مجالات تشعرين بوجود هذا التمييز المزدوج ؟</strong><span class="q-type-badge badge-femme">شرط مزدوج — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="edu"> <span>التعليم</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="train"> <span>التكوين</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="work"> <span>العمل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="health"> <span>الصحة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="family"> <span>الأسرة</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="public"> <span>الفضاء العام</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="discrimdom" value="econ"> <span>الإدماج الاقتصادي</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card conditional-femme hidden" id="qcard-avantages">
+  <div class="q-condition-note femme">♀ مشروط: يظهر للنساء فقط</div>
+  <div class="q-label"><div class="q-num">32</div>
+    <div class="q-text"><strong>هل تمكّنتِ من الاستفادة من الامتيازات التي يضمنها القانون ؟</strong><span class="q-type-badge badge-femme">مشروط نساء — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="avantages" value="care"> <span>رعاية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="avantages" value="employ"> <span>تشغيل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="avantages" value="training"> <span>تكوين</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="avantages" value="culture"> <span>أنشطة ثقافية</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card conditional-femme hidden" id="qcard-difficultes">
+  <div class="q-condition-note femme">♀ مشروط: يظهر للنساء فقط</div>
+  <div class="q-label"><div class="q-num">33</div>
+    <div class="q-text"><strong>ما هي أبرز الصعوبات أو الحواجز التي تواجهينها كامرأة ذات إعاقة ؟</strong><span class="q-type-badge badge-femme">مشروط نساء — نص حر</span></div>
+  </div>
+  <textarea name="difficultes" placeholder="يمكنك مشاركة تجربتك هنا..."></textarea>
+</div>
+
+<div class="q-card" id="qcard-lacunescomm">
+  <div class="q-label"><div class="q-num">34</div>
+    <div class="q-text"><strong>هل لديك إضافة حول النقائص والإشكاليات التي تواجهك ؟</strong><span class="q-type-badge badge-texte">نص حر</span></div>
+  </div>
+  <textarea name="lacunescomm" placeholder="ملاحظاتك هنا..."></textarea>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 5                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">5</div>
+  <div>
+    <h2>خامساً: التصورات والتطلعات المستقبلية</h2>
+    <div class="section-sub">Section 5 — Aspirations & perspectives</div>
+  </div>
+</div>
+
+<div class="q-card" id="qcard-integration">
+  <div class="q-label"><div class="q-num">35</div>
+    <div class="q-text"><strong>كيف تتصور سبل تحقيق الإدماج الشامل والفعلي للأشخاص ذوي الإعاقة ؟</strong><span class="q-type-badge badge-qcm">اختيار متعدد — QCM</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="checkbox" name="integration" value="law_reform"> <span>مراجعة القوانين</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="integration" value="enforcement"> <span>تطوير آليات إنفاذ القوانين</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="integration" value="pos_disc"> <span>تعزيز التمييز الإيجابي</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="integration" value="participation"> <span>إشراك الأشخاص ذوي الإعاقة في صنع القرار</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="integration" value="mindset"> <span>تغيير العقليات المجتمعية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="integration" value="services"> <span>تطوير الخدمات والترتيبات التيسيرية</span></label></li>
+  </ul>
+</div>
+
+<div class="q-card" id="qcard-priorites">
+  <div class="q-label"><div class="q-num">36</div>
+    <div class="q-text"><strong>ما هي الأولويات التي تراها عاجلة ؟ (اختر 3 كحد أقصى)</strong><span class="q-type-badge badge-qcm">3 خيارات كحد أقصى — QCM</span></div>
+  </div>
+  <ul class="options-list" id="priorites-list">
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="employ" onchange="limitCheckbox('priorites',3)"> <span>التشغيل</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="inclusive_edu" onchange="limitCheckbox('priorites',3)"> <span>التعليم الدامج</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="health" onchange="limitCheckbox('priorites',3)"> <span>النفاذ إلى الخدمات الصحية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="public_access" onchange="limitCheckbox('priorites',3)"> <span>النفاذ إلى المنشآت العمومية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="social_prot" onchange="limitCheckbox('priorites',3)"> <span>الحماية الاجتماعية</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="econ" onchange="limitCheckbox('priorites',3)"> <span>الإدماج الاقتصادي</span></label></li>
+    <li class="option-item"><label><input type="checkbox" name="priorites" value="info" onchange="limitCheckbox('priorites',3)"> <span>النفاذ إلى المعلومة</span></label></li>
+  </ul>
+  <div id="priorites-warn" style="display:none;color:#c55a11;font-size:13px;margin-top:8px">⚠ يمكنك اختيار 3 أولويات كحد أقصى فقط.</div>
+</div>
+
+<div class="q-card" id="qcard-politiques">
+  <div class="q-label"><div class="q-num">37</div>
+    <div class="q-text"><strong>هل ترى أن السياسات العمومية الحالية قادرة على تحقيق الإدماج الفعلي ؟</strong><span class="q-type-badge badge-qcu">اختيار واحد — QCU</span></div>
+  </div>
+  <ul class="options-list">
+    <li class="option-item"><label><input type="radio" name="politiques" value="Y"> <span>نعم</span></label></li>
+    <li class="option-item"><label><input type="radio" name="politiques" value="N"> <span>لا</span></label></li>
+    <li class="option-item"><label><input type="radio" name="politiques" value="P"> <span>جزئيًا</span></label></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SECTION 6                                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="section-header">
+  <div class="section-num">6</div>
+  <div>
+    <h2>سادساً: مقترحات مفتوحة</h2>
+    <div class="section-sub">Section 6 — Propositions libres</div>
+  </div>
+</div>
+
+<div class="q-card" id="qcard-suggestions" style="border-radius:0 0 var(--radius) var(--radius)">
+  <div class="q-label"><div class="q-num">38</div>
+    <div class="q-text"><strong>يرجى التفضل بتقديم مقترحاتكم لتحسين وضعية الأشخاص ذوي الإعاقة :</strong><span class="q-type-badge badge-texte">نص حر — Texte</span></div>
+  </div>
+  <textarea name="suggestions" placeholder="مقترحاتكم واقتراحاتكم..." style="min-height:140px"></textarea>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SUBMIT                                              -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="submit-section">
+  <h3>شكرًا على وقتكم ومشاركتكم 🙏</h3>
+  <p>جميع الإجابات سرية وتُستعمل لأغراض البحث العلمي فقط.</p>
+  <button type="submit" class="btn-submit">إرسال الاستبيان ✉</button>
+</div>
+
+</form>
+
+<div id="success-msg">
+  <div class="icon">✅</div>
+  <h2>تم الإرسال بنجاح!</h2>
+  <p>تلقّينا إجاباتكم. شكرًا جزيلًا على مساهمتكم في هذا البحث الأكاديمي.</p>
+</div>
+
+</div><!-- /survey-main -->
+
+<script>
+// ════════════════════════════════════════════════════
+// 1. DONNÉES DES DÉLÉGATIONS PAR GOUVERNORAT
+// ════════════════════════════════════════════════════
+const DELEGATIONS = {
+  GA: ["قرطاج","المدينة","باب البحر","باب سويقة","العمران","العمران الاعلى","التحرير","المنزه","حي الخضراء","باردو","السيجومي","الزهور","الحرائرية","سيدي حسين","الوردية","الكبارية","سيدي البشير","جبل الجلود","حلق الوادي","الكرم","المرسى"],
+  GB: ["اريانة المدينة","سكرة","روّاد","قلعة الأندلس","سيدي ثابت","حي التضامن","المنيهلة"],
+  GC: ["بن عروس","المدينة الجديدة","المروج","حمام الأنف","حمام الشط","بومهل البساتين","الزهراء","رادس","مقرين","المحمدية","فوشانة","مرناق"],
+  GD: ["منوبة","دوار هيشر","وادي الليل","المرناقية","برج العامري","الجديدة","طبربة","البطان"],
+  GE: ["نابل","دار شعبان الفهري","بني خيار","قربة","منزل تميم","الميدة","قليبية","حمام الأغزاز","الهوارية","تاكلسة","سليمان","منزل بوزلفة","بني خلاد","قرمبالية","بوعرقوب","الحمامات"],
+  GF: ["زغوان","الزريبة","بئر مشارقة","الفحص","الناظور","صواف"],
+  GG: ["بنزرت الشمالية","جرزونة","بنزرت الجنوبية","سجنان","جومين","ماطر","غزالة","منزل بورقيبة","تينجة","أوتيك","غار الملح","منزل جميل","العالية","راس الجبل"],
+  GH: ["باجة الشمالية","باجة الجنوبية","عمدون","نفزة","تبرسق","تيبار","تستور","قبلاط","مجاز الباب"],
+  GI: ["جندوبة","جندوبة الشمالية","بوسالم","طبرقة","عين دراهم","فرنانة","غار الدماء","وادي مليز","بلطة بوعوان"],
+  GJ: ["الكاف الغربية","الكاف الشرقية","نبر","ساقية سيدي يوسف","تاجروين","قلعة سنان","القلعة الخصباء","الجريصة","القصور","الدهماني","السرس"],
+  GK: ["سليانة الشمالية","سليانة الجنوبية","بوعرادة","قعفور","الكريب","بورويس","مكثر","الروحية","كسرى","برقو","العروسة"],
+  GL: ["سوسة المدينة","سوسة الرياض","سوسة جوهرة","سوسة سيدي عبد الحميد","حمام سوسة","اكودة","القلعة الكبرى","سيدي بوعلي","هرقلة","النفيضة","بوفيشة","كندار","سيدي الهاني","مساكن","القلعة الصغرى","الزاوية - القصيبة - الثريات"],
+  GM: ["المنستير","الوردانين","الساحلين","زرمدين","بني حسان","جمال","بنبلة","المكنين","البقالطة","طبلبة","قصر هلال","قصيبة المديوني","صيادة - لمطة - بوحجر"],
+  GN: ["المهدية","بومرداس","أولاد شامخ","شربان","هبيرة","السواسي","الجم","الشابة","ملولش","سيدي علوان","قصور الساف"],
+  GO: ["صفاقس المدينة","صفاقس الغريبة","ساقية الزيت","ساقية الدائر","صفاقس الجنوبية","طينة","عقارب","جبنيانة","العامرة","الحنشة","منزل شاكر","الغريبة","بئر علي بن خليفة","الصخيرة","المحرس","قرقنة"],
+  GP: ["القيروان الشمالية","القيروان الجنوبية","الشبيكة","السبيخة","الوسلاتية","حفوز","العلاء","حاجب العيون","نصر اللّه","الشراردة","بوحجلة"],
+  GQ: ["القصرين الشمالية","القصرين الجنوبية","الزهور","حاسي الفريد","سبيطلة","سبيبة","جدليان","العيون","تالة","حيدرة","فوسانة","فريانة","ماجل بلعباس"],
+  GR: ["سيدي بوزيد الغربية","سيدي بوزيد الشرقية","جلمة","سبالة أولاد عسكر","بئر الحفي","سيدي علي بن عون","منزل بوزيان","المكناسي","سوق الجديد","المزونة","الرقاب","أولاد حفوز"],
+  GS: ["قابس المدينة","قابس الغربية","قابس الجنوبية","غنوش","المطوية","منزل الحبيب","الحامة","مطماطة","مطماطة الجديدة","مارث"],
+  GT: ["مدنين الشمالية","مدنين الجنوبية","بني خداش","بنقردان","جرجيس","جربة حومة السوق","جربة ميدون","جربة أجيم","سيدي مخلوف"],
+  GU: ["تطاوين الشمالية","تطاوين الجنوبية","الصمار","بئر الأحمر","غمراسن","ذهيبة","رمادة"],
+  GV: ["قفصة الشمالية","سيدي عيش","القصر","قفصة الجنوبية","أم العرائس","الرديف","المتلوي","المضيلة","القطار","بلخير","السند"],
+  GW: ["توزر","دقاش","تمغزة","نفطة","حزوة"],
+  GX: ["قبلي الجنوبية","قبلي الشمالية","سوق الأحد","دوز الشمالية","دوز الجنوبية","فوار"]
+};
+
+// ════════════════════════════════════════════════════
+// 2. GÉNÉRATION DES SELECTS DE DÉLÉGATION
+// ════════════════════════════════════════════════════
+(function buildDelegSelects() {
+  const container = document.getElementById('deleg-container');
+  Object.entries(DELEGATIONS).forEach(([govCode, delegList]) => {
+    const div = document.createElement('div');
+    div.className = 'q-card conditional hidden';
+    div.id = `qcard-deleg-${govCode}`;
+    div.innerHTML = `
+      <div class="q-condition-note">⚡ يظهر هذا السؤال فقط عند اختيار الولاية المناسبة</div>
+      <div class="q-label">
+        <div class="q-num">4</div>
+        <div class="q-text">
+          <strong>المعتمدية :</strong>
+          <span class="q-type-badge badge-cond">مشروط — QCU</span>
+        </div>
+      </div>
+      <select name="deleg" id="deleg-${govCode}">
+        <option value="">— اختر المعتمدية —</option>
+        ${delegList.map((d,i)=>`<option value="${govCode}_D${String(i+1).padStart(3,'0')}">${d}</option>`).join('')}
+      </select>`;
+    container.appendChild(div);
+  });
+})();
+
+// ════════════════════════════════════════════════════
+// 3. MATRICE Q14
+// ════════════════════════════════════════════════════
+const MATRICE_ITEMS = [
+  {id:'SQ001', text:'الإطار القانوني يحمي حقوق الأشخاص ذوي الإعاقة'},
+  {id:'SQ002', text:'يكرّس القانون مبادئ المساواة وتكافؤ الفرص'},
+  {id:'SQ003', text:'يُيسّر القانون النفاذ إلى التربية والتعليم والتكوين'},
+  {id:'SQ004', text:'يُيسّر القانون النفاذ إلى التشغيل والإدماج'},
+  {id:'SQ005', text:'يُيسّر القانون النفاذ إلى الخدمات الصحية والاجتماعية'},
+  {id:'SQ006', text:'يُيسّر القانون توفير ظروف العيش الكريم'},
+  {id:'SQ007', text:'يوفر القانون الحماية ضد العنف والتمييز'},
+  {id:'SQ008', text:'القانون يُطبَّق فعليًا على أرض الواقع ← (يؤثر على السؤال 15)'},
+];
+(function buildMatrice() {
+  const tbody = document.getElementById('matrice-body');
+  MATRICE_ITEMS.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${item.text}</td>` +
+      [1,2,3,4,5].map(v=>`<td><input type="radio" name="loieval_${item.id}" value="${v}" onchange="applyLogic()"></td>`).join('');
+    tbody.appendChild(tr);
+  });
+})();
+
+// ════════════════════════════════════════════════════
+// 4. LOGIQUE CONDITIONNELLE
+// ════════════════════════════════════════════════════
+function getVal(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+function getSelectVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function showHide(id, show) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (show) { el.classList.remove('hidden'); }
+  else       { el.classList.add('hidden'); }
+}
+
+function applyLogic() {
+  const genre      = getVal('genre');
+  const loiconnais = getVal('loiconnais');
+  const defconnais = getVal('defconnais');
+  const deflegale  = getVal('deflegale');
+  const defrepr    = getVal('defrepr');
+  const discrim    = getVal('discrim');
+  const wilaya     = getSelectVal('wilaya');
+  const sq008      = getVal('loieval_SQ008');
+
+  // ── Cascade délégations ──
+  Object.keys(DELEGATIONS).forEach(code => {
+    showHide(`qcard-deleg-${code}`, wilaya === code);
+  });
+
+  // ── Q13: loiclarte ← loiconnais != N ──
+  showHide('qcard-loiclarte', loiconnais && loiconnais !== 'N');
+
+  // ── Q15: loiapplic ← loieval_SQ008 <= 2 ──
+  showHide('qcard-loiapplic', sq008 === '1' || sq008 === '2');
+
+  // ── Q18: defsources ← defconnais == Y ou P ──
+  showHide('qcard-defsources', defconnais === 'Y' || defconnais === 'P');
+
+  // ── Q20: defrepr ← deflegale == Y ──
+  showHide('qcard-defrepr', deflegale === 'Y');
+
+  // ── Q21: deflacunes ← defrepr == M ou L ou N ──
+  showHide('qcard-deflacunes', ['M','L','N'].includes(defrepr));
+
+  // ── Section femmes Q29-Q33 ← genre == F ──
+  const isFemme = genre === 'F';
+  ['loifemme','discrim','avantages','difficultes'].forEach(q => {
+    showHide(`qcard-${q}`, isFemme);
+  });
+
+  // ── Q31: discrimdom ← genre==F ET discrim==Y ──
+  showHide('qcard-discrimdom', isFemme && discrim === 'Y');
+
+  updateProgress();
+}
+
+// ════════════════════════════════════════════════════
+// 5. LIMITE 3 CHOIX POUR Q36
+// ════════════════════════════════════════════════════
+function limitCheckbox(name, max) {
+  const boxes = document.querySelectorAll(`input[name="${name}"]`);
+  const checked = Array.from(boxes).filter(b => b.checked);
+  const warn = document.getElementById(`${name}-warn`);
+  if (checked.length > max) {
+    boxes.forEach(b => { if (!b.checked) b.disabled = true; });
+    if (warn) warn.style.display = 'block';
+  } else {
+    boxes.forEach(b => b.disabled = false);
+    if (warn) warn.style.display = 'none';
+  }
+}
+
+// ════════════════════════════════════════════════════
+// 6. BARRE DE PROGRESSION
+// ════════════════════════════════════════════════════
+function updateProgress() {
+  const all = document.querySelectorAll('.q-card:not(.hidden)');
+  const answered = Array.from(all).filter(card => {
+    const radios = card.querySelectorAll('input[type=radio]:checked');
+    const checks = card.querySelectorAll('input[type=checkbox]:checked');
+    const selects = Array.from(card.querySelectorAll('select')).filter(s=>s.value);
+    const texts = Array.from(card.querySelectorAll('textarea')).filter(t=>t.value.trim());
+    return radios.length > 0 || checks.length > 0 || selects.length > 0 || texts.length > 0;
+  });
+  const pct = Math.round(answered.length / all.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${answered.length} / ${all.length} سؤال — ${pct}%`;
+}
+
+document.querySelectorAll('input, select, textarea').forEach(el => {
+  el.addEventListener('change', updateProgress);
+  el.addEventListener('input', updateProgress);
+});
+
+// ════════════════════════════════════════════════════
+// 7. COLLECTE DES DONNÉES → GOOGLE SHEETS
+// ════════════════════════════════════════════════════
+
+// ⚙️ REMPLACEZ cette URL par votre URL Google Apps Script WebApp
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw88cjdfl14CfjxZQT2JZjsvW6d0w-ju1IRGkw4fh69oB8dJlAWNHE5kwUmIAOjsC5Lgg/exec";
+
+function collectData() {
+  const data = { timestamp: new Date().toISOString() };
+
+  // Champs radio
+  ['genre','age','milieu','handicapdeg','aides','civil','scol',
+   'loiconnais','loiclarte','defconnais','deflegale','defrepr',
+   'defcomp1','defcomp2','defcomp3','loifemme','discrim',
+   'politiques'].forEach(name => {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    data[name] = el ? el.value : '';
+  });
+
+  // Sélects
+  data['wilaya'] = document.getElementById('wilaya').value;
+  const delegSel = document.querySelector('select[name="deleg"]:not(.hidden)');
+  data['deleg'] = delegSel ? delegSel.value : '';
+
+  // Checkboxes (join avec |)
+  ['handicaptype','emploi','loiapplic','defsources','deflacunes',
+   'obstacles','domaines','causes','discrimdom','avantages',
+   'integration','priorites'].forEach(name => {
+    const els = document.querySelectorAll(`input[name="${name}"]:checked`);
+    data[name] = Array.from(els).map(e=>e.value).join('|');
+  });
+
+  // Matrice Q14
+  MATRICE_ITEMS.forEach(item => {
+    const el = document.querySelector(`input[name="loieval_${item.id}"]:checked`);
+    data[`loieval_${item.id}`] = el ? el.value : '';
+  });
+
+  // Textes libres
+  ['loicomm','defcomm','difficultes','lacunescomm','suggestions'].forEach(name => {
+    const el = document.querySelector(`textarea[name="${name}"]`);
+    data[name] = el ? el.value.trim() : '';
+  });
+
+  return data;
+}
+
+document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = '⏳ جاري الإرسال...';
+  btn.disabled = true;
+
+  const data = collectData();
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    document.getElementById('surveyForm').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch(err) {
+    btn.textContent = '⚠ خطأ في الإرسال — حاول مجددًا';
+    btn.disabled = false;
+    alert('حدث خطأ في الإرسال. يرجى التحقق من اتصالك بالإنترنت والمحاولة مجددًا.');
+  }
+});
+
+// Init
+applyLogic();
+</script>
+</body>
+</html>
